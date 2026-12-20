@@ -54,11 +54,19 @@ local function IsRolledUp(window)
 	return title ~= nil and db.collapsed[title] == true
 end
 
+-- Some UIParent children answer with secret values; testing one taints us and errors.
+local function Plain(value)
+	if canaccessvalue and not canaccessvalue(value) then
+		return nil
+	end
+	return value
+end
+
 local function IsEditModeWindow(frame)
-	if ownFrames[frame] or frame:IsForbidden() or frame:IsProtected() then
+	if ownFrames[frame] or Plain(frame:IsForbidden()) ~= false or Plain(frame:IsProtected()) ~= false then
 		return false
 	end
-	if not (frame:IsShown() and frame:IsMovable() and frame:GetFrameStrata() == "DIALOG") then
+	if not (Plain(frame:IsShown()) and Plain(frame:IsMovable()) and Plain(frame:GetFrameStrata()) == "DIALOG") then
 		return false
 	end
 	local title = frame.Title

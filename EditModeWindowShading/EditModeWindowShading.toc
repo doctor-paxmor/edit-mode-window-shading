@@ -2,7 +2,7 @@
 ## Title: Edit Mode Window Shading
 ## Notes: Double-click an Edit Mode window's title to roll it up; dragged windows stay where you put them.
 ## Author: doctor-paxmor
-## Version: 1.8
+## Version: 1.8.1
 ## Category: Interface Enhancements
 ## IconTexture: Interface\Icons\INV_Inscription_Scroll
 ## SavedVariables: EditModeWindowShadingDB
